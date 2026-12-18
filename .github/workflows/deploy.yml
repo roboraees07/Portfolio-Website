@@ -45,6 +45,8 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_GAS_API_URL: ${{ secrets.VITE_GAS_API_URL }}
           VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
+          # Address of the Rio chat server; Rio stays hidden until this is set.
+          VITE_RIO_API_URL: ${{ vars.RIO_API_URL }}
         run: |
           npm ci
           npm run build

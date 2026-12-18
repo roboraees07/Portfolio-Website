@@ -1,0 +1,18 @@
+name = "rio-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites allowed to talk to Rio (your GitHub Pages site and local development).
+ALLOWED_ORIGINS = "https://roboraees07.github.io,http://localhost:5173,http://localhost:4173"
+# Free-tier Gemini model. "gemini-flash-latest" always points at Google's newest Flash model.
+GEMINI_MODEL = "gemini-flash-latest"
+
+# Per-visitor limit: 12 messages a minute (free on Cloudflare Workers).
+[[ratelimits]]
+name = "RIO_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60

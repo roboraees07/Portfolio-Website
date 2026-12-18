@@ -25,3 +25,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Rio chat server (Cloudflare Worker)
+.wrangler
+.dev.vars

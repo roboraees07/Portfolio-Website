@@ -9,7 +9,9 @@
     "build:pages": "tsc -b && vite build",
     "clean": "node -e \"const fs=require('fs');['dist','node_modules/.vite'].forEach(p=>{try{fs.rmSync(p,{recursive:true,force:true})}catch(e){}});console.log('Cleaned dist and Vite cache')\"",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "rio:knowledge": "node scripts/build-rio-knowledge.mjs",
+    "rio:deploy": "node scripts/build-rio-knowledge.mjs && npm --prefix rio-worker run deploy"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
