@@ -11,7 +11,7 @@ export function SetupNotice({ variant }: Props) {
   if (variant === 'contact') {
     if (s.web3forms || s.gas) {
       return (
-        <p className="mb-4 flex items-start gap-2 rounded-xl p-3 text-xs" style={{ background: 'var(--accent-soft)', color: 'var(--text-muted)' }}>
+        <p className="mb-4 flex items-start gap-2 rounded-xl p-3 text-xs [overflow-wrap:anywhere]" style={{ background: 'var(--accent-soft)', color: 'var(--text-muted)' }}>
           <CheckCircle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
           Messages are sent to raees.info07@gmail.com
           {s.web3forms && !s.gas ? ' via Web3Forms.' : s.gas ? ' via your email backend.' : '.'}
@@ -19,7 +19,7 @@ export function SetupNotice({ variant }: Props) {
       )
     }
     return (
-      <p className="mb-4 flex items-start gap-2 rounded-xl p-3 text-xs" style={{ background: 'var(--accent-soft)', color: 'var(--text-muted)' }}>
+      <p className="mb-4 flex items-start gap-2 rounded-xl p-3 text-xs [overflow-wrap:anywhere]" style={{ background: 'var(--accent-soft)', color: 'var(--text-muted)' }}>
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
         No API key yet — submit will open your <strong>email app</strong> (mailto). For automatic
         delivery, add <code className="text-[10px]">VITE_WEB3FORMS_ACCESS_KEY</code> in{' '}

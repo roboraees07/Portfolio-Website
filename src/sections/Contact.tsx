@@ -35,7 +35,7 @@ export function Contact() {
       />
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="glass-card rounded-3xl p-6 sm:p-8">
+        <div className="glass-card min-w-0 rounded-3xl p-6 sm:p-8">
           <h3 className="text-lg font-semibold">Send a message</h3>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
             Your email, subject, and message are delivered to {profile.email}.
@@ -43,7 +43,7 @@ export function Contact() {
           <ContactForm />
         </div>
 
-        <div className="glass-card rounded-3xl p-6 text-center sm:p-8">
+        <div className="glass-card min-w-0 rounded-3xl p-6 text-center sm:p-8">
           <p className="text-lg font-medium">{profile.email}</p>
           <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
             {profile.location}

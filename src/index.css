@@ -64,3 +64,40 @@ body {
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
 }
+
+/* Visible keyboard focus everywhere (mouse clicks keep the clean look). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button,
+a,
+[role='button'] {
+  cursor: pointer;
+}
+
+/* Fade the 3D hero field out behind the text column so copy keeps full contrast. */
+.hero-field {
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 45%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 80% at 72% 45%, #000 30%, transparent 78%);
+}
+
+@media (max-width: 1023px) {
+  .hero-field {
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 65%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 65%, #000 25%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

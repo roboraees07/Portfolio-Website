@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal'
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -8,7 +10,7 @@ export function SectionHeading({
   subtitle?: string
 }) {
   return (
-    <div className="mb-10 max-w-2xl">
+    <Reveal className="mb-10 max-w-2xl">
       {eyebrow && (
         <p
           className="mb-2 text-xs font-semibold uppercase tracking-widest"
@@ -28,6 +30,6 @@ export function SectionHeading({
           {subtitle}
         </p>
       )}
-    </div>
+    </Reveal>
   )
 }
