@@ -9,7 +9,6 @@ const C = {
   hair: '#1d140f',
   hairMid: '#2c1e16',
   hairLight: '#4a3324',
-  beard: '#261a13',
   brow: '#1a120d',
   suit: '#1e2a47',
   suitShade: '#141d33',
@@ -150,12 +149,6 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
         <clipPath id={clipId}>
           <m.path initial={false} animate={{ d: mouthD }} transition={spring} />
         </clipPath>
-        {/* Beard fades softly into the cheeks like a trimmed beard */}
-        <linearGradient id={`${clipId}-beard`} x1="0" y1="100" x2="0" y2="130" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={C.beard} stopOpacity="0.35" />
-          <stop offset="0.55" stopColor={C.beard} stopOpacity="0.92" />
-          <stop offset="1" stopColor={C.beard} stopOpacity="1" />
-        </linearGradient>
         <radialGradient id={`${clipId}-skin`} cx="96" cy="88" r="62" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#eab994" />
           <stop offset="0.7" stopColor={C.skin} />
@@ -249,19 +242,17 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
 
               {/* Face: oval with a defined jaw */}
               <path
-                d="M100 48 C122 48 138 62 139 86 C140 104 137 120 130 133 C123 145 112 153 100 154 C88 153 77 145 70 133 C63 120 60 104 61 86 C62 62 78 48 100 48 Z"
+                d="M100 48 C122 48 138 62 139 86 C140 104 137 119 130 132 C123 143 112 150 100 151 C88 150 77 143 70 132 C63 119 60 104 61 86 C62 62 78 48 100 48 Z"
                 fill={`url(#${clipId}-skin)`}
               />
 
-              {/* Trimmed beard and moustache */}
+              {/* Clean-shaven: soft jaw and chin shading for definition */}
               <path
-                d="M62 99 C62 114 65 125 71 134 C78 145 88 152 100 153 C112 152 122 145 129 134 C135 125 138 114 138 99 C135 109 131 116 125 120.5 C121 123 117 124.5 114.5 125.5 C113 133 107 136 100 136 C93 136 87 133 85.5 125.5 C83 124.5 79 123 75 120.5 C69 116 65 109 62 99 Z"
-                fill={`url(#${clipId}-beard)`}
+                d="M66 117 C70 132 82 147 100 150 C118 147 130 132 134 117 C130 134 118 145 100 147.5 C82 145 70 134 66 117 Z"
+                fill={C.skinShade}
+                opacity="0.55"
               />
-              <path
-                d="M84 124 C89 118 96 118.5 100 120.5 C104 118.5 111 118 116 124 C110 122.6 105 123.2 100 124.6 C95 123.2 90 122.6 84 124 Z"
-                fill={C.beard}
-              />
+              <ellipse cx="100" cy="142" rx="7" ry="2.4" fill={C.skinShade} opacity="0.35" />
 
               {/* Mouth (morphs between expressions, flaps while talking) */}
               <m.path
