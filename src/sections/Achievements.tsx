@@ -1,8 +1,12 @@
 import { ExternalLink } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { achievementsList } from '../data/achievements'
+import { ShowMoreButton } from '../components/ShowMore'
+import { useShowMore } from '../hooks/useShowMore'
 
 export function Achievements() {
+  const awards = useShowMore(achievementsList, 6)
+
   return (
     <section id="achievements" className="section-container py-16">
       <SectionHeading
@@ -10,8 +14,8 @@ export function Achievements() {
         title="Achievements & Awards"
         subtitle="Verifiable awards with official links where available."
       />
-      <div className="grid gap-4 sm:grid-cols-2">
-        {achievementsList.map((item) => (
+      <div id={awards.listId} className="grid gap-4 sm:grid-cols-2">
+        {awards.visible.map((item) => (
           <article
             key={item.id}
             className="glass-card flex flex-col overflow-hidden rounded-2xl text-left sm:flex-row"
@@ -52,6 +56,13 @@ export function Achievements() {
           </article>
         ))}
       </div>
+      <ShowMoreButton
+        expanded={awards.expanded}
+        hiddenCount={awards.hiddenCount}
+        label="achievements"
+        listId={awards.listId}
+        onToggle={awards.toggle}
+      />
     </section>
   )
 }

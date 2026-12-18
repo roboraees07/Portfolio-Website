@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { ExperienceEntry } from '../data/experiences'
+import { OrgLogo } from './OrgLogo'
 
 export function ExperienceAccordion({ entry }: { entry: ExperienceEntry }) {
   const [open, setOpen] = useState(false)
@@ -21,14 +22,7 @@ export function ExperienceAccordion({ entry }: { entry: ExperienceEntry }) {
         aria-expanded={open}
       >
         <div className="flex flex-wrap items-start gap-3">
-          {entry.logo && (
-            <img
-              src={entry.logo}
-              alt=""
-              className="h-12 w-12 rounded-lg object-contain"
-              loading="lazy"
-            />
-          )}
+          <OrgLogo src={entry.logo} org={entry.org} />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>

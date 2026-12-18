@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SectionHeading } from '../components/SectionHeading'
+import { ShowMoreButton } from '../components/ShowMore'
+import { useShowMore } from '../hooks/useShowMore'
 import { certifications, type Certification } from '../data/certifications'
 
 function sourceLabel(source: Certification['source']) {
@@ -49,6 +51,7 @@ export function Certifications() {
       }),
     []
   )
+  const certs = useShowMore(sortedCertifications, 10)
 
   useEffect(() => {
     if (!selected) return
@@ -67,8 +70,8 @@ export function Certifications() {
         subtitle="Hover to see certificate names, click image to enlarge, and open each dropdown for credential code and verification link."
       />
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-        {sortedCertifications.map((cert) => (
+      <div id={certs.listId} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {certs.visible.map((cert) => (
           <article
             key={cert.id}
             className="rounded-2xl border p-4 transition-colors"
@@ -118,6 +121,13 @@ export function Certifications() {
           </article>
         ))}
       </div>
+      <ShowMoreButton
+        expanded={certs.expanded}
+        hiddenCount={certs.hiddenCount}
+        label="certifications"
+        listId={certs.listId}
+        onToggle={certs.toggle}
+      />
 
       {selected ? (
         <div

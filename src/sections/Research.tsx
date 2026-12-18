@@ -1,8 +1,12 @@
 import { ExternalLink } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
+import { ShowMoreButton } from '../components/ShowMore'
+import { useShowMore } from '../hooks/useShowMore'
 import { education, publications } from '../data/site'
 
 export function Research() {
+  const pubs = useShowMore(publications, 3)
+
   return (
     <section id="research" className="section-container py-16">
       <SectionHeading
@@ -11,8 +15,8 @@ export function Research() {
         subtitle="Peer-reviewed work, submissions, and academic trajectory."
       />
 
-      <div className="mb-12 space-y-4">
-        {publications.map((pub, i) => (
+      <div id={pubs.listId} className="space-y-4">
+        {pubs.visible.map((pub, i) => (
           <article
             key={pub.title}
             className="glass-card rounded-2xl p-5 text-left sm:p-6"
@@ -50,12 +54,21 @@ export function Research() {
                 className="mt-3 inline-flex items-center gap-1 text-sm font-medium hover:underline"
                 style={{ color: 'var(--accent)' }}
               >
-                View publication <ExternalLink className="h-3.5 w-3.5" />
+                {pub.link.includes('github.com') ? 'View code' : 'View publication'}{' '}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
           </article>
         ))}
       </div>
+      <ShowMoreButton
+        expanded={pubs.expanded}
+        hiddenCount={pubs.hiddenCount}
+        label="publications"
+        listId={pubs.listId}
+        onToggle={pubs.toggle}
+      />
+      <div className="mb-12" />
 
       <SectionHeading title="Education" />
       <div className="space-y-4">

@@ -2,8 +2,12 @@ import { ExternalLink, Palette } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { creativeWorks, designSkills } from '../data/creative'
 import { links } from '../data/site'
+import { ShowMoreButton } from '../components/ShowMore'
+import { useShowMore } from '../hooks/useShowMore'
 
 export function Creative() {
+  const works = useShowMore(creativeWorks, 3)
+
   return (
     <section id="creative" className="section-container py-16">
       <SectionHeading
@@ -53,8 +57,8 @@ export function Creative() {
         ))}
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {creativeWorks.map((work) => (
+      <div id={works.listId} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {works.visible.map((work) => (
           <article
             key={work.id}
             className="glass-card overflow-hidden rounded-2xl text-left transition hover:-translate-y-0.5"
@@ -102,6 +106,13 @@ export function Creative() {
           </article>
         ))}
       </div>
+      <ShowMoreButton
+        expanded={works.expanded}
+        hiddenCount={works.hiddenCount}
+        label="creative works"
+        listId={works.listId}
+        onToggle={works.toggle}
+      />
     </section>
   )
 }

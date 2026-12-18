@@ -82,7 +82,7 @@ export const education = [
     period: '2026 – Present',
     degree: 'MSc Artificial Intelligence',
     school: 'Özyeğin University, Istanbul, Türkiye',
-    detail: '1st semester · Thesis: CV, Federated Learning, LLMs, Embedded Systems',
+    detail: 'Final year · Thesis: CV, Federated Learning, LLMs, Embedded Systems',
     courses:
       'Digital Image Processing, Large Language Models, Computer Vision, Data Science, Mechatronics Engineering',
   },
@@ -106,27 +106,10 @@ export const education = [
 export const publications = [
   {
     title:
-      'A Comparative Study on Detection and Recognition of Non-Uniform License Plates',
-    authors: 'M. Arshid, M. R. Azam, Z. Mahmood',
-    venue: 'Big Data and Cognitive Computing, vol. 8, no. 11, 2024',
+      'A Federated Learning Framework with Self-Supervised Pretraining for Label-Efficient Leaf Disease Classification',
+    authors: 'M. Arshid, M. R. Azam, Ç. Eroğlu Erdem',
+    venue: 'FLTA 2026, International Conference on Federated Learning Technologies and Applications, Paris, France',
     status: 'Published',
-    impact: 'IF 3.7',
-    link: 'https://doi.org/10.3390/bdcc8110155',
-  },
-  {
-    title:
-      'Deep Learning-Based Precise Leaf Analysis for Segmentation and Deficiency Classification under Controlled Environment',
-    authors: 'M. R. Azam, Z. Shafiq, A. Shah, G. M. Khan',
-    venue: 'AIAI 2025, IFIP WG 12.5 — Chapter 24',
-    status: 'Published',
-    link: 'https://doi.org/10.1007/978-3-031-97313-0_24',
-  },
-  {
-    title:
-      'A Comparative Study of Hybrid YOLOSeg–CNN Framework for Precise Leaf Segmentation and Multi-Class Nutrient Deficiency Detection',
-    authors: 'M. R. Azam, Z. Shafiq, T. Arif, G. M. Khan',
-    venue: 'Journal of Real-Time Image Processing',
-    status: 'Submitted',
   },
   {
     title:
@@ -139,17 +122,36 @@ export const publications = [
   },
   {
     title:
-      'Precise Weed Detection and Growing Point Localization Using Deep Learning and Watershed-Guided Post Processing',
-    authors: 'M. R. Azam, Ç. Eroğlu Erdem',
-    venue: 'Under writeup',
-    status: 'In Preparation',
+      'Deep Learning-Based Precise Leaf Analysis for Segmentation and Deficiency Classification under Controlled Environment',
+    authors: 'M. R. Azam, Z. Shafiq, A. Shah, G. M. Khan',
+    venue: 'AIAI 2025, IFIP WG 12.5 — Chapter 24',
+    status: 'Published',
+    link: 'https://doi.org/10.1007/978-3-031-97313-0_24',
   },
   {
     title:
-      'A Federated Learning Framework with Self-Supervised Pretraining for Label-Efficient Leaf Disease Classification',
-    authors: 'M. Arshid, M. R. Azam, Ç. Eroğlu Erdem',
-    venue: 'Under writeup',
+      'A Comparative Study on Detection and Recognition of Non-Uniform License Plates',
+    authors: 'M. Arshid, M. R. Azam, Z. Mahmood',
+    venue: 'Big Data and Cognitive Computing, vol. 8, no. 11, 2024',
+    status: 'Published',
+    impact: 'IF 3.7',
+    link: 'https://doi.org/10.3390/bdcc8110155',
+  },
+  {
+    title:
+      'Pose Detection Co-Attention Based YOLO11m-Pose Enhancement for Correct Assignment Rate and Growing Point Localization',
+    authors: 'M. R. Azam, Ç. Eroğlu Erdem',
+    venue: 'Artificial Intelligence in Agriculture (journal)',
     status: 'In Preparation',
+    link: 'https://github.com/roboraees07/Pose-Detection-Co-Attention-Based-YOLO11m-Pose-Enhancement',
+  },
+  {
+    title:
+      'HierClust-OvR: Interpretable Crop-Type Prediction via Automatically Discovered Concept Hierarchies',
+    authors: 'M. R. Azam',
+    venue: 'IEEE International Conference on Data Mining (ICDM)',
+    status: 'In Writeup',
+    link: 'https://github.com/roboraees07/crop-prediction-decision-trees',
   },
   {
     title:

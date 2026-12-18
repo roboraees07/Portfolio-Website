@@ -3,9 +3,12 @@ import { ExternalLink, BookOpen, X } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { blogPosts, type BlogPost } from '../data/blogs'
 import { links } from '../data/site'
+import { ShowMoreButton } from '../components/ShowMore'
+import { useShowMore } from '../hooks/useShowMore'
 
 export function Blogs() {
   const [active, setActive] = useState<BlogPost | null>(null)
+  const posts = useShowMore(blogPosts, 4)
 
   return (
     <section id="blogs" className="section-container py-16">
@@ -33,8 +36,8 @@ export function Blogs() {
         <ExternalLink className="h-5 w-5 shrink-0" style={{ color: 'var(--accent)' }} />
       </a>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {blogPosts.map((post) => (
+      <div id={posts.listId} className="grid gap-4 sm:grid-cols-2">
+        {posts.visible.map((post) => (
           <article
             key={post.id}
             className="glass-card cursor-pointer rounded-2xl p-5 text-left transition hover:-translate-y-0.5"
@@ -64,6 +67,13 @@ export function Blogs() {
           </article>
         ))}
       </div>
+      <ShowMoreButton
+        expanded={posts.expanded}
+        hiddenCount={posts.hiddenCount}
+        label="articles"
+        listId={posts.listId}
+        onToggle={posts.toggle}
+      />
 
       {active && (
         <div
