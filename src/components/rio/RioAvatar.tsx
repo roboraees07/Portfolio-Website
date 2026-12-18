@@ -20,7 +20,6 @@ const C = {
   lid: '#1c120c',
   mouth: '#5e2220',
   lipTop: '#a85e52',
-  moustache: '#30221a',
   stubble: '#3b2a1f',
   lip: '#bf7466',
   blush: '#e48a80',
@@ -122,6 +121,10 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
       surprised: { y: [0, -9, 0] },
       waving: { y: [0, -4, 0] },
       proud: { y: [0, -3, 0] },
+      nodding: { y: [0, 3, 0, 3, 0] },
+      grateful: { y: [0, 2.5, 0] },
+      confused: { rotate: [0, 2, -1, 0] },
+      shy: { x: [0, -2, 0] },
     }
     const move = moves[emotion]
     if (move) animate(scope.current, move, { duration: 0.7, ease: 'easeInOut' })
@@ -265,10 +268,19 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
                 d="M62 96 C62 110 64 118 68 125 C74 137 86 147 100 149 C114 147 126 137 132 125 C136 118 138 110 138 96 C135 106 131 113 125 117 C118 120 110 118 100 118 C90 118 82 120 75 117 C69 113 65 106 62 96 Z"
                 fill={`url(#${clipId}-stubble)`}
               />
-              {/* Well-groomed moustache */}
+              {/* Full, groomed moustache in the same tone as the stubble */}
               <path
-                d="M84.5 123.2 C87.5 119 94.5 117.4 100 119.4 C105.5 117.4 112.5 119 115.5 123.2 C111.5 121.8 105.5 122 100 123.4 C94.5 122 88.5 121.8 84.5 123.2 Z"
-                fill={C.moustache}
+                d="M80.5 126.5 C82 119.5 90 115 100 117.6 C110 115 118 119.5 119.5 126.5 C117 123.6 112.5 121.8 107 122 C103.6 122.2 101.6 123 100 123.8 C98.4 123 96.4 122.2 93 122 C87.5 121.8 83 123.6 80.5 126.5 Z"
+                fill={C.stubble}
+                opacity="0.62"
+              />
+              <path
+                d="M84 124.2 C87 120 93 118.4 98.6 119.6 M101.4 119.6 C107 118.4 113 120 116 124.2"
+                stroke={C.stubble}
+                strokeWidth="0.8"
+                fill="none"
+                strokeLinecap="round"
+                opacity="0.5"
               />
 
               {/* Mouth (morphs between expressions, flaps while talking) */}
@@ -347,6 +359,18 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
               <m.path initial={false} animate={{ d: brow('L') }} transition={spring} stroke={C.brow} strokeWidth="5" strokeLinecap="round" fill="none" />
               <m.path initial={false} animate={{ d: brow('R') }} transition={spring} stroke={C.brow} strokeWidth="5" strokeLinecap="round" fill="none" />
 
+              {/* Sunglasses for cool moments */}
+              <m.g
+                initial={false}
+                animate={{ opacity: e.sunglasses ? 1 : 0, y: e.sunglasses ? 0 : -16 }}
+                transition={spring}
+              >
+                <path d="M62 94 L74 93.5 M126 93.5 L138 94 M95 94 Q100 91.5 105 94" stroke="#0b0f19" strokeWidth="2" fill="none" strokeLinecap="round" />
+                <rect x="72.5" y="88" width="23" height="15.5" rx="6" fill="#0b0f19" />
+                <rect x="104.5" y="88" width="23" height="15.5" rx="6" fill="#0b0f19" />
+                <path d="M77 92 L84 92 M109 92 L116 92" stroke="#94a3b8" strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />
+              </m.g>
+
               {/* Hair: short sides, textured top swept up and to the side */}
               <path d="M61 98 C58 84 59 72 65 64 L70 70 C66 78 64 88 63.5 99 Z" fill={C.hair} opacity="0.9" />
               <path d="M139 98 C142 84 141 72 135 64 L130 70 C134 78 136 88 136.5 99 Z" fill={C.hair} opacity="0.9" />
@@ -385,6 +409,22 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
             />
           ))}
         </m.g>
+
+        {/* Question mark when confused */}
+        <m.text
+          x="152"
+          y="62"
+          fontSize="30"
+          fontWeight="800"
+          fontFamily="system-ui, sans-serif"
+          fill="var(--accent, #0369a1)"
+          style={own}
+          initial={false}
+          animate={e.question ? { opacity: 1, scale: 1, rotate: 12 } : { opacity: 0, scale: 0.4, rotate: 0 }}
+          transition={spring}
+        >
+          ?
+        </m.text>
 
         {/* Sparkles for proud and excited moments */}
         {[

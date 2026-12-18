@@ -1,5 +1,6 @@
 export const EMOTIONS = [
   'neutral', 'happy', 'excited', 'proud', 'thinking', 'laughing', 'curious', 'surprised', 'sympathetic', 'wink', 'waving',
+  'grateful', 'confused', 'shy', 'cool', 'determined', 'nodding',
 ] as const
 
 export type Emotion = (typeof EMOTIONS)[number]
@@ -21,6 +22,10 @@ export type Expression = {
   gaze: [number, number]
   blush: number
   tilt: number
+  /** Sunglasses slide down over the eyes. */
+  sunglasses?: boolean
+  /** A floating question mark. */
+  question?: boolean
 }
 
 const base: Expression = {
@@ -131,6 +136,62 @@ export const EXPRESSIONS: Record<Emotion, Expression> = {
     browR: [79, 74, 78],
     blush: 0.35,
     tilt: 4,
+  },
+  grateful: {
+    ...base,
+    mouth: { l: [89, 128], r: [111, 128], upper: 130.5, lower: 136 },
+    browL: [83, 79, 81],
+    browR: [83, 79, 81],
+    smilingEyes: true,
+    blush: 0.5,
+  },
+  confused: {
+    ...base,
+    mouth: { l: [92, 131.5], r: [108, 129], upper: 131, lower: 133.5 },
+    browL: [80, 74, 79],
+    browR: [86, 84, 84],
+    eyeL: 1.1,
+    eyeR: 0.85,
+    gaze: [1.5, -1],
+    tilt: 8,
+    question: true,
+  },
+  shy: {
+    ...base,
+    mouth: { l: [93, 130], r: [107, 130], upper: 131, lower: 134.5 },
+    browL: [84, 79, 80],
+    browR: [84, 79, 80],
+    eyeL: 0.8,
+    eyeR: 0.8,
+    gaze: [-2.6, 2],
+    blush: 0.9,
+    tilt: -5,
+  },
+  cool: {
+    ...base,
+    mouth: { l: [90, 129.5], r: [111, 127], upper: 130.5, lower: 134.5 },
+    browL: [82, 79, 82],
+    browR: [80, 77, 81],
+    sunglasses: true,
+    tilt: -3,
+  },
+  determined: {
+    ...base,
+    mouth: { l: [91, 130], r: [109, 130], upper: 131, lower: 134.5 },
+    browL: [80, 80, 85],
+    browR: [80, 80, 85],
+    eyeL: 0.85,
+    eyeR: 0.85,
+  },
+  nodding: {
+    ...base,
+    mouth: { l: [89, 128], r: [111, 128], upper: 130.5, lower: 137 },
+    browL: [81, 77, 80],
+    browR: [81, 77, 80],
+    eyeL: 0.95,
+    eyeR: 0.95,
+    gaze: [0, 1],
+    blush: 0.3,
   },
 }
 
