@@ -128,7 +128,7 @@ export function CvDownloadModal({ open, onClose }: Props) {
               onClick={handleDownload}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white"
               style={{
-                background: 'linear-gradient(135deg, var(--gradient-from), var(--gradient-to))',
+                background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))',
               }}
             >
               <Download className="h-4 w-4" />
@@ -179,7 +179,7 @@ export function CvDownloadModal({ open, onClose }: Props) {
                 onClick={handleRequest}
                 className="flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white disabled:opacity-50"
                 style={{
-                  background: 'linear-gradient(135deg, var(--gradient-from), var(--gradient-to))',
+                  background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))',
                 }}
               >
                 <Mail className="h-4 w-4" />

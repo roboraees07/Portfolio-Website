@@ -23,7 +23,7 @@ export function CvDownloadButton({
   const style =
     variant === 'primary'
       ? {
-          background: 'linear-gradient(135deg, var(--gradient-from), var(--gradient-to))',
+          background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))',
         }
       : { borderColor: 'var(--border)', background: 'var(--bg-elevated)' }
 

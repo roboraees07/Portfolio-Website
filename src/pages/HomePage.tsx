@@ -1,6 +1,6 @@
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
-import { Hero } from '../sections/Hero'
+import { Story } from '../sections/Story'
 import { WhatIDo } from '../sections/WhatIDo'
 import { About } from '../sections/About'
 import { Research } from '../sections/Research'
@@ -20,7 +20,7 @@ export function HomePage() {
     <div className="min-h-screen">
       <Navbar />
       <main>
-        <Hero />
+        <Story />
         <WhatIDo />
         <About />
         <Research />

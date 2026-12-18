@@ -33,7 +33,7 @@ export function Creative() {
           rel="noreferrer"
           className="inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
           style={{
-            background: 'linear-gradient(135deg, var(--gradient-from), var(--gradient-to))',
+            background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))',
           }}
         >
           View on Behance

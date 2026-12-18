@@ -103,7 +103,7 @@ export function ContactForm() {
         disabled={loading || !email}
         className="mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white disabled:opacity-50 sm:w-auto sm:px-8"
         style={{
-          background: 'linear-gradient(135deg, var(--gradient-from), var(--gradient-to))',
+          background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))',
         }}
       >
         <Send className="h-4 w-4" />

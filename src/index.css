@@ -23,11 +23,14 @@ body {
   --text: #0f172a;
   --text-muted: #475569;
   --border: #e2e8f0;
-  --accent: #0ea5e9;
+  --accent: #0369a1;
   --accent-soft: #e0f2fe;
   --card: #ffffff;
-  --gradient-from: #0ea5e9;
-  --gradient-to: #6366f1;
+  --gradient-from: #0369a1;
+  --gradient-to: #0f766e;
+  /* Filled buttons: white text stays above 4.5:1 in both themes. */
+  --cta-from: #0369a1;
+  --cta-to: #0f766e;
 }
 
 .dark {
@@ -40,7 +43,9 @@ body {
   --accent-soft: #0c4a6e;
   --card: #0f172a;
   --gradient-from: #38bdf8;
-  --gradient-to: #818cf8;
+  --gradient-to: #2dd4bf;
+  --cta-from: #0369a1;
+  --cta-to: #0f766e;
 }
 
 body {
