@@ -18,8 +18,11 @@ const C = {
   tie: '#14171f',
   iris: '#4a2d1c',
   lid: '#1c120c',
-  mouth: '#6e2a26',
-  lip: '#c27b68',
+  mouth: '#5e2220',
+  lipTop: '#a85e52',
+  moustache: '#30221a',
+  stubble: '#3b2a1f',
+  lip: '#bf7466',
   blush: '#e48a80',
   flagGreen: '#01411c',
 }
@@ -126,7 +129,12 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
 
   const mouthOpen = talking ? 2 + open * 7 : 0
   const { l, r, upper, lower } = e.mouth
-  const mouthD = `M ${l[0]} ${l[1]} Q 100 ${upper - (talking ? open * 1.5 : 0)} ${r[0]} ${r[1]} Q 100 ${lower + mouthOpen} ${l[0]} ${l[1]} Z`
+  const top = upper - (talking ? open * 1.5 : 0)
+  const bottom = lower + mouthOpen
+  const mouthD = `M ${l[0]} ${l[1]} Q 100 ${top} ${r[0]} ${r[1]} Q 100 ${bottom} ${l[0]} ${l[1]} Z`
+  // Upper lip with a cupid's bow, and a fuller lower lip, both following the mouth corners.
+  const upperLipD = `M ${l[0]} ${l[1]} Q ${(l[0] + 100) / 2} ${top - 3.6} 97.5 ${top - 2.6} Q 100 ${top - 1.6} 102.5 ${top - 2.6} Q ${(r[0] + 100) / 2} ${top - 3.6} ${r[0]} ${r[1]} Q 100 ${top + 0.4} ${l[0]} ${l[1]} Z`
+  const lowerLipD = `M ${l[0] + 1} ${l[1] + 0.4} Q 100 ${bottom + 4.6} ${r[0] - 1} ${r[1] + 0.4} Q 100 ${bottom - 0.2} ${l[0] + 1} ${l[1] + 0.4} Z`
   const showTeeth = e.teeth || mouthOpen > 5
   const brow = (side: 'L' | 'R') => {
     const [outer, arch, inner] = side === 'L' ? e.browL : e.browR
@@ -149,6 +157,12 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
         <clipPath id={clipId}>
           <m.path initial={false} animate={{ d: mouthD }} transition={spring} />
         </clipPath>
+        {/* Very light stubble: strongest along the jaw, fading toward the cheeks */}
+        <linearGradient id={`${clipId}-stubble`} x1="0" y1="98" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={C.stubble} stopOpacity="0" />
+          <stop offset="0.45" stopColor={C.stubble} stopOpacity="0.14" />
+          <stop offset="1" stopColor={C.stubble} stopOpacity="0.22" />
+        </linearGradient>
         <radialGradient id={`${clipId}-skin`} cx="96" cy="88" r="62" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#eab994" />
           <stop offset="0.7" stopColor={C.skin} />
@@ -242,17 +256,20 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
 
               {/* Face: oval with a defined jaw */}
               <path
-                d="M100 48 C122 48 138 62 139 86 C140 104 137 119 130 132 C123 143 112 150 100 151 C88 150 77 143 70 132 C63 119 60 104 61 86 C62 62 78 48 100 48 Z"
+                d="M100 48 C122 48 138 62 139 86 C140 102 137 115 132 125 C126 137 114 147 100 149 C86 147 74 137 68 125 C63 115 60 104 61 86 C62 62 78 48 100 48 Z"
                 fill={`url(#${clipId}-skin)`}
               />
 
-              {/* Clean-shaven: soft jaw and chin shading for definition */}
+              {/* Light stubble along the jaw, fading out on the cheeks */}
               <path
-                d="M66 117 C70 132 82 147 100 150 C118 147 130 132 134 117 C130 134 118 145 100 147.5 C82 145 70 134 66 117 Z"
-                fill={C.skinShade}
-                opacity="0.55"
+                d="M62 96 C62 110 64 118 68 125 C74 137 86 147 100 149 C114 147 126 137 132 125 C136 118 138 110 138 96 C135 106 131 113 125 117 C118 120 110 118 100 118 C90 118 82 120 75 117 C69 113 65 106 62 96 Z"
+                fill={`url(#${clipId}-stubble)`}
               />
-              <ellipse cx="100" cy="142" rx="7" ry="2.4" fill={C.skinShade} opacity="0.35" />
+              {/* Well-groomed moustache */}
+              <path
+                d="M84.5 123.2 C87.5 119 94.5 117.4 100 119.4 C105.5 117.4 112.5 119 115.5 123.2 C111.5 121.8 105.5 122 100 123.4 C94.5 122 88.5 121.8 84.5 123.2 Z"
+                fill={C.moustache}
+              />
 
               {/* Mouth (morphs between expressions, flaps while talking) */}
               <m.path
@@ -260,9 +277,6 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
                 animate={{ d: mouthD }}
                 transition={spring}
                 fill={C.mouth}
-                stroke={C.lip}
-                strokeWidth="1.6"
-                strokeLinejoin="round"
               />
               <m.rect
                 x="84"
@@ -274,6 +288,10 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
                 animate={{ y: Math.min(e.mouth.l[1], e.mouth.r[1]) - 1, opacity: showTeeth ? 1 : 0 }}
                 transition={spring}
               />
+
+              {/* Lips */}
+              <m.path initial={false} animate={{ d: upperLipD }} transition={spring} fill={C.lipTop} />
+              <m.path initial={false} animate={{ d: lowerLipD }} transition={spring} fill={C.lip} />
 
               {/* Nose: soft shading only */}
               <path d="M102 98 C102.5 104 104 109 105 112" stroke={C.skinShade} strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.8" />
