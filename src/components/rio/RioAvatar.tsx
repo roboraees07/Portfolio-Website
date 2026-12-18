@@ -3,21 +3,31 @@ import { m, useAnimate, useMotionValue, useReducedMotion, useSpring } from 'moti
 import { EXPRESSIONS, type Emotion } from './emotions'
 
 const C = {
-  skin: '#d9a17b',
-  skinShade: '#c2865e',
-  hair: '#2a1b12',
-  hairLight: '#43291a',
-  beard: '#2e1f15',
-  shirt: '#243179',
-  shirtShade: '#1a2460',
-  tie: '#f1f5f9',
-  lanyard: '#cf3a2e',
-  headset: '#1f2937',
-  iris: '#5a3520',
-  mouth: '#7d2424',
-  lip: '#e9a58b',
-  blush: '#e8737a',
+  skin: '#e2ad87',
+  skinShade: '#c68e69',
+  skinDeep: '#b07a57',
+  hair: '#1d140f',
+  hairMid: '#2c1e16',
+  hairLight: '#4a3324',
+  beard: '#261a13',
+  brow: '#1a120d',
+  suit: '#1e2a47',
+  suitShade: '#141d33',
+  suitLight: '#2a3a5f',
+  shirt: '#f8fafc',
+  shirtShade: '#dfe5ee',
+  tie: '#14171f',
+  iris: '#4a2d1c',
+  lid: '#1c120c',
+  mouth: '#6e2a26',
+  lip: '#c27b68',
+  blush: '#e48a80',
+  flagGreen: '#01411c',
 }
+
+/** Almond eye outline centred on (cx, 96.5). */
+const eyeShape = (cx: number) =>
+  `M ${cx - 9} 96.5 Q ${cx} 88.5 ${cx + 9} 96.5 Q ${cx} 102.5 ${cx - 9} 96.5 Z`
 
 const spring = { type: 'spring', stiffness: 260, damping: 22 } as const
 /** Lets motion rotate/scale SVG parts around their own centre. */
@@ -140,6 +150,31 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
         <clipPath id={clipId}>
           <m.path initial={false} animate={{ d: mouthD }} transition={spring} />
         </clipPath>
+        {/* Beard fades softly into the cheeks like a trimmed beard */}
+        <linearGradient id={`${clipId}-beard`} x1="0" y1="100" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={C.beard} stopOpacity="0.35" />
+          <stop offset="0.55" stopColor={C.beard} stopOpacity="0.92" />
+          <stop offset="1" stopColor={C.beard} stopOpacity="1" />
+        </linearGradient>
+        <radialGradient id={`${clipId}-skin`} cx="96" cy="88" r="62" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#eab994" />
+          <stop offset="0.7" stopColor={C.skin} />
+          <stop offset="1" stopColor={C.skinShade} />
+        </radialGradient>
+        <linearGradient id={`${clipId}-hair`} x1="80" y1="30" x2="120" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={C.hairLight} />
+          <stop offset="0.45" stopColor={C.hairMid} />
+          <stop offset="1" stopColor={C.hair} />
+        </linearGradient>
+        <pattern id={`${clipId}-dots`} width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+          <rect width="4.5" height="4.5" fill={C.tie} />
+          <circle cx="2.25" cy="2.25" r="0.75" fill="#e5e7eb" />
+        </pattern>
+        {(['L', 'R'] as const).map((side) => (
+          <clipPath key={side} id={`${clipId}-eye${side}`}>
+            <path d={eyeShape(side === 'L' ? 84 : 116)} />
+          </clipPath>
+        ))}
       </defs>
 
       {/* Idle breathing */}
@@ -148,14 +183,29 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
         transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
       >
         <g ref={scope} style={{ transformBox: 'view-box', transformOrigin: '100px 190px' }}>
-          {/* Shoulders: navy shirt, white tie, red lanyard */}
-          <path d="M26 200 C28 170 56 153 100 151 C144 153 172 170 174 200 Z" fill={C.shirt} />
-          <path d="M100 151 C80 152 64 158 52 168 C62 160 80 156 100 156 Z" fill={C.shirtShade} opacity="0.6" />
-          <path d="M86 149 L100 165 L114 149 L114 156 L100 172 L86 156 Z" fill={C.shirtShade} />
-          <path d="M94 160 L106 160 L104 168 L96 168 Z" fill={C.tie} />
-          <path d="M96 168 L104 168 L108 200 L92 200 Z" fill={C.tie} />
-          <path d="M80 152 C84 170 88 186 91 200" stroke={C.lanyard} strokeWidth="5" fill="none" />
-          <path d="M120 152 C116 170 112 186 109 200" stroke={C.lanyard} strokeWidth="5" fill="none" />
+          {/* Suit: navy jacket, white shirt, dotted tie, Pakistan flag pin */}
+          <path d="M24 200 C26 171 52 156 100 153 C148 156 174 171 176 200 Z" fill={C.suit} />
+          <path d="M100 153 C76 155 58 160 46 170 C58 163 78 159 100 158 Z" fill={C.suitLight} opacity="0.5" />
+          {/* Shirt and collar */}
+          <path d="M84 150 L116 150 L112 200 L88 200 Z" fill={C.shirt} />
+          <path d="M86 148 L100 162 L93 168 L82 154 Z" fill={C.shirt} stroke={C.shirtShade} strokeWidth="0.8" />
+          <path d="M114 148 L100 162 L107 168 L118 154 Z" fill={C.shirt} stroke={C.shirtShade} strokeWidth="0.8" />
+          {/* Tie */}
+          <path d="M95.5 161 L104.5 161 L103 168 L97 168 Z" fill={`url(#${clipId}-dots)`} />
+          <path d="M97 168 L103 168 L107.5 196 L100 203 L92.5 196 Z" fill={`url(#${clipId}-dots)`} />
+          {/* Lapels */}
+          <path d="M82 154 L72 160 L86 176 L80 180 L96 200 L88 200 L64 166 Z" fill={C.suitShade} />
+          <path d="M82 154 L93 170 L96 200 L86 200 L78 182 L84 176 L72 160 Z" fill={C.suitLight} />
+          <path d="M118 154 L128 160 L114 176 L120 180 L104 200 L112 200 L136 166 Z" fill={C.suitShade} />
+          <path d="M118 154 L107 170 L104 200 L114 200 L122 182 L116 176 L128 160 Z" fill={C.suitLight} />
+          {/* Pakistan flag pin */}
+          <g transform="translate(118 178) rotate(-8)">
+            <rect x="0" y="0" width="9" height="6" rx="0.8" fill={C.flagGreen} stroke="#e5e7eb" strokeWidth="0.4" />
+            <rect x="0" y="0" width="2.3" height="6" fill="#ffffff" />
+            <circle cx="5.8" cy="3" r="1.7" fill="#ffffff" />
+            <circle cx="6.4" cy="2.7" r="1.45" fill={C.flagGreen} />
+            <circle cx="7.3" cy="2.2" r="0.45" fill="#ffffff" />
+          </g>
 
           {/* Waving hand */}
           <m.g
@@ -163,23 +213,25 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
             animate={{ opacity: waving ? 1 : 0, y: waving ? 0 : 30 }}
             transition={spring}
           >
-            <path d="M150 200 C152 182 158 166 166 150 L178 154 C172 170 168 186 168 200 Z" fill={C.shirt} />
+            <path d="M148 200 C150 182 157 166 165 151 L179 156 C173 171 169 187 169 200 Z" fill={C.suit} />
+            <path d="M164 152 L180 157 L178 162 L162 157 Z" fill={C.shirt} />
             <m.g
               style={{ transformBox: 'view-box', transformOrigin: '172px 150px' }}
               animate={waving && !reduce ? { rotate: [0, 18, -8, 18, -8, 0] } : { rotate: 0 }}
               transition={{ duration: 1.4, ease: 'easeInOut' }}
             >
-              <ellipse cx="172" cy="140" rx="10" ry="12" fill={C.skin} />
-              <rect x="163" y="122" width="4.5" height="14" rx="2.2" fill={C.skin} />
-              <rect x="168" y="119" width="4.5" height="16" rx="2.2" fill={C.skin} />
-              <rect x="173" y="120" width="4.5" height="15" rx="2.2" fill={C.skin} />
-              <rect x="178" y="124" width="4" height="12" rx="2" fill={C.skin} />
-              <rect x="157" y="134" width="9" height="4.5" rx="2.2" fill={C.skin} transform="rotate(-30 161 136)" />
+              <ellipse cx="172" cy="141" rx="9.5" ry="11" fill={C.skin} />
+              <rect x="163.5" y="123" width="4.4" height="14" rx="2.2" fill={C.skin} />
+              <rect x="168.3" y="120" width="4.4" height="16" rx="2.2" fill={C.skin} />
+              <rect x="173.1" y="121" width="4.4" height="15" rx="2.2" fill={C.skin} />
+              <rect x="177.6" y="125" width="4" height="12" rx="2" fill={C.skin} />
+              <rect x="157" y="135" width="9" height="4.4" rx="2.2" fill={C.skin} transform="rotate(-30 161 137)" />
             </m.g>
           </m.g>
 
           {/* Neck */}
-          <path d="M86 126 L114 126 L114 152 C108 156 92 156 86 152 Z" fill={C.skinShade} />
+          <path d="M88 128 L112 128 L113 152 C107 157 93 157 87 152 Z" fill={C.skinShade} />
+          <path d="M88 134 C94 142 106 142 112 134 L112 140 C106 146 94 146 88 140 Z" fill={C.skinDeep} opacity="0.55" />
 
           {/* Head follows the pointer, then tilts with the emotion */}
           <m.g style={{ rotate: headTurn, transformBox: 'view-box', transformOrigin: '100px 140px' }}>
@@ -190,21 +242,24 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
               style={{ transformBox: 'view-box', transformOrigin: '100px 140px' }}
             >
               {/* Ears */}
-              <ellipse cx="57" cy="103" rx="8" ry="12" fill={C.skin} />
-              <ellipse cx="143" cy="103" rx="8" ry="12" fill={C.skin} />
-              <ellipse cx="58" cy="103" rx="4" ry="7" fill={C.skinShade} />
-              <ellipse cx="142" cy="103" rx="4" ry="7" fill={C.skinShade} />
+              <path d="M62 94 C54 90 52 102 55 110 C57 116 61 117 64 115 Z" fill={C.skin} />
+              <path d="M138 94 C146 90 148 102 145 110 C143 116 139 117 136 115 Z" fill={C.skin} />
+              <path d="M61 99 C57 99 57 108 60 111" stroke={C.skinShade} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+              <path d="M139 99 C143 99 143 108 140 111" stroke={C.skinShade} strokeWidth="1.6" fill="none" strokeLinecap="round" />
 
-              {/* Face */}
-              <ellipse cx="100" cy="99" rx="43" ry="50" fill={C.skin} />
-
-              {/* Beard and moustache */}
+              {/* Face: oval with a defined jaw */}
               <path
-                d="M57 94 C56 128 74 152 100 155 C126 152 144 128 143 94 C139 110 132 118 123 121 C114 115 86 115 77 121 C68 118 61 110 57 94 Z"
-                fill={C.beard}
+                d="M100 48 C122 48 138 62 139 86 C140 104 137 120 130 133 C123 145 112 153 100 154 C88 153 77 145 70 133 C63 120 60 104 61 86 C62 62 78 48 100 48 Z"
+                fill={`url(#${clipId}-skin)`}
+              />
+
+              {/* Trimmed beard and moustache */}
+              <path
+                d="M62 99 C62 114 65 125 71 134 C78 145 88 152 100 153 C112 152 122 145 129 134 C135 125 138 114 138 99 C135 109 131 116 125 120.5 C121 123 117 124.5 114.5 125.5 C113 133 107 136 100 136 C93 136 87 133 85.5 125.5 C83 124.5 79 123 75 120.5 C69 116 65 109 62 99 Z"
+                fill={`url(#${clipId}-beard)`}
               />
               <path
-                d="M80 122 C88 115 97 116 100 119 C103 116 112 115 120 122 C113 121 106 122 100 124 C94 122 87 121 80 122 Z"
+                d="M84 124 C89 118 96 118.5 100 120.5 C104 118.5 111 118 116 124 C110 122.6 105 123.2 100 124.6 C95 123.2 90 122.6 84 124 Z"
                 fill={C.beard}
               />
 
@@ -229,14 +284,15 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
                 transition={spring}
               />
 
-              {/* Nose */}
-              <path d="M100 98 C98 108 95 113 99 115 C102 116 105 115 106 112" stroke={C.skinShade} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+              {/* Nose: soft shading only */}
+              <path d="M102 98 C102.5 104 104 109 105 112" stroke={C.skinShade} strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.8" />
+              <path d="M94.5 113 C97 115.5 103 115.5 105.5 113" stroke={C.skinDeep} strokeWidth="1.8" fill="none" strokeLinecap="round" />
 
               {/* Cheeks */}
-              <m.ellipse cx="73" cy="112" rx="7" ry="4" fill={C.blush} initial={false} animate={{ opacity: e.blush }} />
-              <m.ellipse cx="127" cy="112" rx="7" ry="4" fill={C.blush} initial={false} animate={{ opacity: e.blush }} />
+              <m.ellipse cx="74" cy="108" rx="6.5" ry="3.5" fill={C.blush} initial={false} animate={{ opacity: e.blush * 0.8 }} />
+              <m.ellipse cx="126" cy="108" rx="6.5" ry="3.5" fill={C.blush} initial={false} animate={{ opacity: e.blush * 0.8 }} />
 
-              {/* Eyes */}
+              {/* Eyes: almond shaped with a defined upper lid */}
               <m.g initial={false} animate={{ opacity: e.smilingEyes ? 0 : 1 }}>
                 {(['L', 'R'] as const).map((side) => {
                   const cx = side === 'L' ? 84 : 116
@@ -248,50 +304,54 @@ export function RioAvatar({ emotion, talking = false, pondering = false, crop = 
                       animate={{ scaleY: eyeScale(side === 'L' ? e.eyeL : e.eyeR) }}
                       transition={{ duration: blink ? 0.06 : 0.2 }}
                     >
-                      <ellipse cx={cx} cy="96" rx="8.5" ry="6.2" fill="#ffffff" />
-                      <m.g initial={false} animate={{ x: e.gaze[0], y: e.gaze[1] }} transition={spring}>
-                        <m.g style={{ x: eyeX, y: eyeY }}>
-                          <circle cx={cx} cy="96" r="4.4" fill={C.iris} />
-                          <circle cx={cx} cy="96" r="2.1" fill="#140b06" />
-                          <circle cx={cx + 1.4} cy="94.6" r="1.1" fill="#ffffff" />
+                      <path d={eyeShape(cx)} fill="#fbfaf8" />
+                      <g clipPath={`url(#${clipId}-eye${side})`}>
+                        <m.g initial={false} animate={{ x: e.gaze[0], y: e.gaze[1] }} transition={spring}>
+                          <m.g style={{ x: eyeX, y: eyeY }}>
+                            <circle cx={cx} cy="96.5" r="4.6" fill={C.iris} />
+                            <circle cx={cx} cy="96.5" r="2.2" fill="#120a05" />
+                            <circle cx={cx + 1.5} cy="95" r="1.1" fill="#ffffff" />
+                          </m.g>
                         </m.g>
-                      </m.g>
+                      </g>
+                      <path d={`M ${cx - 9} 96.5 Q ${cx} 88.5 ${cx + 9} 96.5`} stroke={C.lid} strokeWidth="2" fill="none" strokeLinecap="round" />
                     </m.g>
                   )
                 })}
               </m.g>
               {/* Closed eye for a wink */}
               <m.path
-                d="M108 97 Q116 101 124 97"
-                stroke={C.hair}
-                strokeWidth="3"
+                d="M107 97 Q116 101 125 97"
+                stroke={C.lid}
+                strokeWidth="2.4"
                 fill="none"
                 strokeLinecap="round"
                 initial={false}
                 animate={{ opacity: e.eyeR < 0.2 ? 1 : 0 }}
               />
               <m.g initial={false} animate={{ opacity: e.smilingEyes ? 1 : 0 }}>
-                <path d="M76 98 Q84 90 92 98" stroke={C.hair} strokeWidth="3" fill="none" strokeLinecap="round" />
-                <path d="M108 98 Q116 90 124 98" stroke={C.hair} strokeWidth="3" fill="none" strokeLinecap="round" />
+                <path d="M76 98 Q84 91 92 98" stroke={C.lid} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+                <path d="M108 98 Q116 91 124 98" stroke={C.lid} strokeWidth="2.6" fill="none" strokeLinecap="round" />
               </m.g>
 
-              {/* Eyebrows */}
-              <m.path initial={false} animate={{ d: brow('L') }} transition={spring} stroke={C.hair} strokeWidth="4.6" strokeLinecap="round" fill="none" />
-              <m.path initial={false} animate={{ d: brow('R') }} transition={spring} stroke={C.hair} strokeWidth="4.6" strokeLinecap="round" fill="none" />
+              {/* Eyebrows: thick and straight */}
+              <m.path initial={false} animate={{ d: brow('L') }} transition={spring} stroke={C.brow} strokeWidth="5" strokeLinecap="round" fill="none" />
+              <m.path initial={false} animate={{ d: brow('R') }} transition={spring} stroke={C.brow} strokeWidth="5" strokeLinecap="round" fill="none" />
 
-              {/* Hair: swept back with volume */}
+              {/* Hair: short sides, textured top swept up and to the side */}
+              <path d="M61 98 C58 84 59 72 65 64 L70 70 C66 78 64 88 63.5 99 Z" fill={C.hair} opacity="0.9" />
+              <path d="M139 98 C142 84 141 72 135 64 L130 70 C134 78 136 88 136.5 99 Z" fill={C.hair} opacity="0.9" />
               <path
-                d="M54 100 C48 60 70 36 102 36 C136 35 154 60 146 100 C145 86 141 76 135 70 C121 61 88 59 70 67 C62 73 57 86 54 100 Z"
-                fill={C.hair}
+                d="M63 80 C59 54 78 35 103 34 C127 33 144 49 138 80 C135 69 128 62 119 59 C108 56 98 60 89 58 C79 59 69 66 63 80 Z"
+                fill={`url(#${clipId}-hair)`}
               />
-              <path d="M66 68 C72 46 104 34 134 46 C118 43 95 48 80 60 C75 63 70 66 66 68 Z" fill={C.hairLight} />
-              <path d="M58 92 C56 80 58 72 64 66 C62 76 61 84 62 94 Z" fill={C.hair} />
-              <path d="M142 94 C143 84 142 76 136 69 C140 77 141 85 139 95 Z" fill={C.hair} />
-
-              {/* Speaker headset */}
-              <path d="M52 100 C50 118 66 132 84 131" stroke={C.headset} strokeWidth="2" fill="none" strokeLinecap="round" />
-              <ellipse cx="85" cy="131" rx="4.6" ry="3.2" fill={C.headset} />
-              <circle cx="53" cy="101" r="3.2" fill={C.headset} />
+              <path
+                d="M74 60 C78 42 98 28 120 33 C133 36 141 46 140 58 C134 48 123 42 110 42 C97 42 85 49 74 60 Z"
+                fill={C.hairLight}
+                opacity="0.85"
+              />
+              <path d="M84 50 C94 40 110 36 124 40" stroke="#5c4130" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity="0.8" />
+              <path d="M80 56 C90 47 104 44 116 46" stroke="#5c4130" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity="0.6" />
             </m.g>
           </m.g>
         </g>
