@@ -1,4 +1,4 @@
-import { ghMedia } from '../utils/assets'
+import { ghMedia, media } from '../utils/assets'
 import { links } from './site'
 
 export type ExperienceEntry = {
@@ -24,6 +24,7 @@ export const experiences: ExperienceEntry[] = [
     org: 'TÜBİTAK Project, Istanbul, Türkiye',
     period: 'Oct 2025 – Present',
     current: true,
+    logo: media('experience', 'tubitak.png'),
     whatIDid: [
       'Research and development on smart weeding with fiber laser for greenhouse environments.',
       'Design and train custom DL models for weed localization using CV and segmentation.',
@@ -48,6 +49,7 @@ export const experiences: ExperienceEntry[] = [
     org: 'Neuralogics, United States',
     period: 'Aug 2025 – Present',
     current: true,
+    logo: media('experience', 'neuralogics.png'),
     whatIDid: [
       'Built Vision-Language Model pipelines for automation and analytics.',
       'Developed large-scale scraping, crawling, and data cleaning pipelines.',
@@ -71,6 +73,7 @@ export const experiences: ExperienceEntry[] = [
     org: 'CCRIPT Agency, Toronto, Canada',
     period: 'Jul 2025 – Present',
     current: true,
+    logo: media('experience', 'ccript.png'),
     whatIDid: [
       'Led international client AI projects from requirements to deployment.',
       'Built Document AI, n8n automation, RAG, and ReAct agent systems.',
@@ -93,6 +96,7 @@ export const experiences: ExperienceEntry[] = [
     org: 'Infaque Inc, Toronto, Canada',
     period: 'Feb 2025 – Present',
     current: true,
+    logo: media('experience', 'infaque.png'),
     whatIDid: [
       'Deployed IoT software on Raspberry Pi for real-time agriculture.',
       'Built weight-cell desktop app with AI-based vegetable identification.',
@@ -138,6 +142,7 @@ export const experiences: ExperienceEntry[] = [
     role: 'Research Fellow',
     org: 'COMSATS University Islamabad, Abbottabad',
     period: 'Jul 2024 – Dec 2024',
+    logo: media('experience', 'comsats.png'),
     whatIDid: [
       'Comparative LPDR study on unconstrained Pakistani plates (MDPI BDCC, 2024).',
       'Collected and annotated 16,521-object multilingual license plate dataset.',
@@ -159,6 +164,7 @@ export const experiences: ExperienceEntry[] = [
     role: 'AI/ML Developer',
     org: 'Stixor Technologies, Islamabad',
     period: 'Apr 2025 – Jul 2025',
+    logo: media('experience', 'stixor.png'),
     whatIDid: [
       'Built multi-agent and LLM frameworks for workflow automation.',
       'JazzCash fraud detection with XGBoost, LGBM, ensembles.',
@@ -180,6 +186,7 @@ export const experiences: ExperienceEntry[] = [
     role: 'Artificial Intelligence Trainer',
     org: 'Arfa Karim Technology Incubator, Peshawar',
     period: 'Mar 2025 – Sep 2025',
+    logo: media('experience', 'arfa-karim.png'),
     whatIDid: [
       'Led 3-month programs in GenAI, Data Science, and Huawei HCDI AI.',
       'Mentored 75+ students on Python, ML, LLMs, LangChain, NLP, CV, deployment.',
@@ -195,6 +202,7 @@ export const experiences: ExperienceEntry[] = [
     role: 'AI/ML Trainer',
     org: 'BanoQabil IT Training Program (Alkhidmat × EncoderBytes)',
     period: 'Aug 2025 – Sep 2025',
+    logo: media('experience', 'alkhidmat-banoqabil.png'),
     whatIDid: [
       'National AI/ML training for youth — Python, DL, NLP, CV, generative AI.',
       'Workshops, labs, and RAG/chatbot capstone mentorship.',
@@ -208,7 +216,7 @@ export const experiences: ExperienceEntry[] = [
     role: 'Robotics Engineer Intern',
     org: 'National Center of Robotics and Automation, UET Peshawar',
     period: 'Aug 2022 – Sep 2022',
-    logo: ghMedia('src/content/Experience/CISNR Lab-1.png'),
+    logo: media('experience', 'ncra-aral.png'),
     link: 'https://www.uetpeshawar.edu.pk/aral/index.html',
     whatIDid: [
       'STEM robotic kit manufacturing supervision.',
