@@ -14,7 +14,7 @@ export function OrgLogo({ src, org }: { src?: string; org: string }) {
 
   return (
     <span
-      className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border text-sm font-bold"
+      className="flex h-12 w-[4.75rem] shrink-0 items-center justify-center overflow-hidden rounded-xl border text-sm font-bold"
       style={{
         borderColor: 'var(--border)',
         background: showImage ? '#ffffff' : 'var(--accent-soft)',
@@ -26,9 +26,9 @@ export function OrgLogo({ src, org }: { src?: string; org: string }) {
         <img
           src={src}
           alt=""
-          width={48}
+          width={76}
           height={48}
-          className="h-full w-full object-contain p-1.5"
+          className="max-h-[88%] max-w-[92%] object-contain"
           loading="lazy"
           onError={() => setFailed(true)}
         />
