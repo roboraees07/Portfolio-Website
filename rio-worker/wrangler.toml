@@ -5,8 +5,8 @@ compatibility_date = "2026-12-01"
 [vars]
 # Sites allowed to talk to Rio (your GitHub Pages site and local development).
 ALLOWED_ORIGINS = "https://roboraees07.github.io,http://localhost:5173,http://localhost:4173"
-# Free-tier Gemini model. "gemini-flash-latest" always points at Google's newest Flash model.
-GEMINI_MODEL = "gemini-flash-latest"
+# Fast Flash-Lite model (full Flash "latest" is a slow thinking model and cannot disable thinking).
+GEMINI_MODEL = "gemini-3.1-flash-lite"
 
 # Per-visitor limit: 12 messages a minute (free on Cloudflare Workers).
 [[ratelimits]]

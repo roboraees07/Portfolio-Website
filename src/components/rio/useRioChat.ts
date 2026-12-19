@@ -8,6 +8,18 @@ export type ChatMessage = {
   content: string
   /** Local notices (errors, greeting) are shown but never sent to the server. */
   local?: boolean
+  /** True when the model reply was truncated and the visitor should type continue. */
+  incomplete?: boolean
+}
+
+const INCOMPLETE_MARKER = /\[\[RIO_INCOMPLETE\]\]/gi
+const INCOMPLETE_NOTE =
+  /\n*_?This reply may have been cut off\. If it looks incomplete, type \*{0,2}continue\*{0,2} and I will finish the rest\._?/gi
+
+export function splitIncomplete(raw: string): { text: string; incomplete: boolean } {
+  const incomplete = /\[\[RIO_INCOMPLETE\]\]/i.test(raw) || /this reply may have been cut off/i.test(raw)
+  const text = raw.replace(INCOMPLETE_MARKER, '').replace(INCOMPLETE_NOTE, '').trim()
+  return { text, incomplete }
 }
 
 const STORAGE_KEY = 'rio-chat-v1'
@@ -29,11 +41,19 @@ const newId = () => `${Date.now().toString(36)}-${(counter++).toString(36)}`
 function load(): ChatMessage[] {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null')
-    if (Array.isArray(saved) && saved.length) return saved
+    if (Array.isArray(saved) && saved.length) return normalizeLoaded(saved)
   } catch {
     // Ignore unreadable storage.
   }
   return [GREETING]
+}
+
+function normalizeLoaded(messages: ChatMessage[]): ChatMessage[] {
+  return messages.map((msg) => {
+    if (msg.role !== 'assistant' || msg.local) return msg
+    const { text, incomplete } = splitIncomplete(msg.content)
+    return incomplete ? { ...msg, content: text, incomplete: true } : { ...msg, content: text }
+  })
 }
 
 export function useRioChat() {
@@ -106,7 +126,7 @@ export function useRioChat() {
             messages: history
               .filter((m) => !m.local)
               .slice(-16)
-              .map(({ role, content }) => ({ role, content })),
+              .map(({ role, content }) => ({ role, content: splitIncomplete(content).text })),
           }),
         })
         if (!res.ok || !res.body) {
@@ -126,14 +146,22 @@ export function useRioChat() {
           const { done, value } = await reader.read()
           if (done) break
           raw += decoder.decode(value, { stream: true })
-          const { emotion: found } = parseReply(raw, true)
+          const { text: visible, incomplete } = splitIncomplete(raw)
+          const { emotion: found } = parseReply(visible, true)
           if (found) setEmotion(found)
           setMessages((prev) => {
             const rest = prev.filter((m) => m.id !== replyId)
-            return [...rest, { id: replyId, role: 'assistant', content: raw }]
+            return [...rest, { id: replyId, role: 'assistant', content: visible, incomplete }]
           })
         }
-        if (!parseReply(raw).text) {
+        const finished = splitIncomplete(raw)
+        if (finished.incomplete) {
+          setMessages((prev) => {
+            const rest = prev.filter((m) => m.id !== replyId)
+            return [...rest, { id: replyId, role: 'assistant', content: finished.text, incomplete: true }]
+          })
+        }
+        if (!parseReply(finished.text).text) {
           fail("[sympathetic] Hmm, I lost my words there. Could you ask that again?")
           return
         }

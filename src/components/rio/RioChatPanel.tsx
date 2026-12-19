@@ -3,7 +3,7 @@ import { RotateCcw, Send, X } from 'lucide-react'
 import { RioAvatar } from './RioAvatar'
 import { RichText } from './RichText'
 import { parseReply } from './emotions'
-import { useRioChat } from './useRioChat'
+import { splitIncomplete, useRioChat } from './useRioChat'
 
 const SUGGESTIONS = [
   'What is your research about?',
@@ -66,7 +66,9 @@ export default function RioChatPanel({ open, onClose }: Props) {
   }
 
   const statusLabel = status === 'waiting' ? 'Thinking…' : status === 'streaming' ? 'Typing…' : 'Online'
-  const finishedReply = status === 'idle' && last?.role === 'assistant' ? parseReply(last.content).text : ''
+  const lastSplit = last?.role === 'assistant' ? splitIncomplete(last.content) : { text: '', incomplete: false }
+  const showContinue = status === 'idle' && Boolean(last?.incomplete || lastSplit.incomplete)
+  const finishedReply = status === 'idle' && last?.role === 'assistant' ? parseReply(lastSplit.text).text : ''
 
   return (
     <div
@@ -132,19 +134,48 @@ export default function RioChatPanel({ open, onClose }: Props) {
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4">
         {messages.map((msg) => {
           const mine = msg.role === 'user'
-          const text = mine ? msg.content : parseReply(msg.content, status === 'streaming').text
+          const split = mine ? { text: msg.content, incomplete: false } : splitIncomplete(msg.content)
+          const text = mine ? split.text : parseReply(split.text, status === 'streaming').text
           if (!text) return null
+          const incomplete = !mine && Boolean(msg.incomplete || split.incomplete)
           return (
             <div key={msg.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
-              <div
-                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${mine ? 'rounded-br-md text-white' : 'rounded-bl-md border'}`}
-                style={
-                  mine
-                    ? { background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))' }
-                    : { background: 'var(--bg)', borderColor: 'var(--border)' }
-                }
-              >
-                {mine ? <p className="whitespace-pre-wrap break-words">{text}</p> : <RichText text={text} />}
+              <div className="flex max-w-[85%] flex-col gap-1.5">
+                <div
+                  className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${mine ? 'rounded-br-md text-white' : 'rounded-bl-md border'}`}
+                  style={
+                    mine
+                      ? { background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))' }
+                      : { background: 'var(--bg)', borderColor: 'var(--border)' }
+                  }
+                >
+                  {mine ? <p className="whitespace-pre-wrap break-words">{text}</p> : <RichText text={text} />}
+                </div>
+                {incomplete && status === 'idle' && last?.id === msg.id && (
+                  <div
+                    className="rounded-xl border border-dashed px-3 py-2 text-xs leading-snug"
+                    style={{
+                      background: 'color-mix(in srgb, #f59e0b 12%, var(--bg))',
+                      borderColor: '#f59e0b',
+                      color: 'var(--text)',
+                    }}
+                    role="status"
+                  >
+                    <p className="font-medium">This reply may be incomplete.</p>
+                    <p className="mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                      Tap Continue to see the rest.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => submit('continue')}
+                      disabled={busy}
+                      className="mt-2 min-h-9 rounded-full px-3 text-xs font-semibold text-white disabled:opacity-50"
+                      style={{ background: 'linear-gradient(135deg, var(--cta-from), var(--cta-to))' }}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           )
@@ -188,6 +219,11 @@ export default function RioChatPanel({ open, onClose }: Props) {
       </p>
 
       <form onSubmit={onSubmit} className="shrink-0 border-t px-3 pb-3 pt-3" style={{ borderColor: 'var(--border)' }}>
+        {showContinue && (
+          <p className="mb-2 rounded-lg px-2.5 py-1.5 text-center text-[11px]" style={{ background: 'var(--accent-soft)', color: 'var(--text-muted)' }}>
+            Answer cut off? Tap <span className="font-semibold" style={{ color: 'var(--text)' }}>Continue</span> or type continue.
+          </p>
+        )}
         <div className="flex items-end gap-2">
           <label htmlFor="rio-input" className="sr-only">
             Ask Rio a question

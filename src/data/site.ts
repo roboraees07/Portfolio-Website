@@ -12,6 +12,30 @@ export const profile = {
   status: 'MSc Artificial Intelligence @ Özyeğin University · Open to AI Engineering & PhD opportunities',
   portrait: media('profile', 'raees.png'),
   cvPath: `${import.meta.env.BASE_URL}cv.pdf`,
+  // Personal path Rio may share when asked (birthplace, languages, city moves).
+  background: {
+    born: 'Lahore, Pakistan',
+    raised: 'Peshawar, Pakistan — raised there and completed early schooling',
+    family: 'Punjabi family; humble background that encouraged curiosity and hard work',
+    languages: [
+      'Punjabi',
+      'Pashto',
+      'English',
+      'Hindko',
+      'Urdu',
+      'some Chitrali',
+      'learning Turkish',
+    ],
+    journey: [
+      'Born in Lahore',
+      'Raised and early schooling in Peshawar (including FSc at Edwardes College Peshawar)',
+      'Moved to Abbottabad for BS Computer Engineering at COMSATS University Islamabad, Abbottabad Campus',
+      'After graduation, worked in Peshawar at NCAI (UET Peshawar)',
+      'Moved to Islamabad for a role with Stixor Technologies',
+      'Returned to Peshawar to live with family while working remotely with CCRIPT Agency',
+      'Moved to Türkiye for MSc Artificial Intelligence at Özyeğin University in Istanbul',
+    ],
+  },
   researchStatement: `I architect AI systems that bridge rigorous research and real-world deployment—from federated and centralized deep learning on edge devices to agentic LLM pipelines in production. My work spans precision agriculture (weed localization, crop health, controlled-environment leaf analysis), computer vision (segmentation, detection, pose estimation), and embedded robotics (Jetson, Raspberry Pi, laser-guided automation).
 
 Currently pursuing an MSc in Artificial Intelligence at Özyeğin University, I am advancing YOLO-based pose and segmentation methods under Prof. Dr. Çiğdem Eroğlu Erdem, with active industry roles in vision-language models, RAG systems, and HEC-funded smart agriculture at scale. I am motivated to contribute to PhD-level research and high-impact AI engineering teams abroad.`,
